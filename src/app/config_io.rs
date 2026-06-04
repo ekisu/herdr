@@ -86,6 +86,32 @@ impl App {
         }
     }
 
+    pub(super) fn save_show_agent_name_on_agent_panel(&mut self, enabled: bool) {
+        if self.update_config_file("agent panel name", |content| {
+            crate::config::upsert_section_bool(
+                content,
+                "ui",
+                "show_agent_name_on_agent_panel",
+                enabled,
+            )
+        }) {
+            self.apply_config_from_disk(false);
+        }
+    }
+
+    pub(super) fn save_show_agent_name_on_session_navigator(&mut self, enabled: bool) {
+        if self.update_config_file("session navigator agent name", |content| {
+            crate::config::upsert_section_bool(
+                content,
+                "ui",
+                "show_agent_name_on_session_navigator",
+                enabled,
+            )
+        }) {
+            self.apply_config_from_disk(false);
+        }
+    }
+
     pub(super) fn save_pane_history_persistence(&mut self, enabled: bool) {
         if self.update_config_file("pane screen history", |content| {
             crate::config::upsert_section_bool(content, "experimental", "pane_history", enabled)

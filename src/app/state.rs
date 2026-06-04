@@ -1286,6 +1286,8 @@ pub struct AppState {
     pub confirm_close: bool,
     pub prompt_new_tab_name: bool,
     pub show_agent_labels_on_pane_borders: bool,
+    pub show_agent_name_on_agent_panel: bool,
+    pub show_agent_name_on_session_navigator: bool,
     pub pane_history_persistence: bool,
     /// Expose the focused pane's cursor anchor to the outer terminal even when
     /// the pane requested `?25l`. See `[experimental] reveal_hidden_cursor_for_cjk_ime`.
@@ -1354,6 +1356,14 @@ impl AppState {
 
     pub fn agent_border_labels_enabled(&self) -> bool {
         self.show_agent_labels_on_pane_borders
+    }
+
+    pub fn show_agent_name_on_agent_panel(&self) -> bool {
+        self.show_agent_name_on_agent_panel
+    }
+
+    pub fn show_agent_name_on_session_navigator(&self) -> bool {
+        self.show_agent_name_on_session_navigator
     }
 
     pub fn pane_history_persistence_enabled(&self) -> bool {
@@ -1607,6 +1617,8 @@ impl AppState {
             confirm_close: true,
             prompt_new_tab_name: true,
             show_agent_labels_on_pane_borders: false,
+            show_agent_name_on_agent_panel: true,
+            show_agent_name_on_session_navigator: true,
             pane_history_persistence: false,
             reveal_hidden_cursor_for_cjk_ime: false,
             cjk_ime_agent_filter_configured: false,

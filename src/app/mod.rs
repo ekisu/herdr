@@ -501,6 +501,8 @@ impl App {
             confirm_close: config.ui.confirm_close,
             prompt_new_tab_name: config.ui.prompt_new_tab_name,
             show_agent_labels_on_pane_borders: config.ui.show_agent_labels_on_pane_borders,
+            show_agent_name_on_agent_panel: config.ui.show_agent_name_on_agent_panel,
+            show_agent_name_on_session_navigator: config.ui.show_agent_name_on_session_navigator,
             pane_history_persistence: config.experimental.pane_history,
             reveal_hidden_cursor_for_cjk_ime: config.experimental.reveal_hidden_cursor_for_cjk_ime,
             cjk_ime_agent_filter_configured: !config.experimental.cjk_ime_agents.is_empty(),
@@ -1159,6 +1161,10 @@ impl App {
                 self.state.prompt_new_tab_name = config.ui.prompt_new_tab_name;
                 self.state.show_agent_labels_on_pane_borders =
                     config.ui.show_agent_labels_on_pane_borders;
+                self.state.show_agent_name_on_agent_panel =
+                    config.ui.show_agent_name_on_agent_panel;
+                self.state.show_agent_name_on_session_navigator =
+                    config.ui.show_agent_name_on_session_navigator;
                 self.state.agent_panel_scope =
                     agent_panel_scope_from_config(config.ui.agent_panel_scope);
                 self.state.agent_panel_scroll = 0;

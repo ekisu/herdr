@@ -216,6 +216,12 @@ impl App {
                     SettingsAction::SaveAgentBorderLabels(enabled) => {
                         self.save_agent_border_labels(enabled)
                     }
+                    SettingsAction::SaveAgentNameOnAgentPanel(enabled) => {
+                        self.save_show_agent_name_on_agent_panel(enabled)
+                    }
+                    SettingsAction::SaveAgentNameOnSessionNavigator(enabled) => {
+                        self.save_show_agent_name_on_session_navigator(enabled)
+                    }
                     SettingsAction::SavePaneHistory(enabled) => {
                         self.save_pane_history_persistence(enabled)
                     }

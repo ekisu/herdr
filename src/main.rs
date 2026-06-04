@@ -223,6 +223,12 @@ const DEFAULT_CONFIG: &str = r##"# herdr configuration
 # Show detected/reported agent labels in split pane borders when no manual pane name is set.
 # show_agent_labels_on_pane_borders = false
 
+# Show agent name in the sidebar agent detail panel.
+# show_agent_name_on_agent_panel = true
+
+# Show agent name in the session navigator overlay (prefix+g).
+# show_agent_name_on_session_navigator = true
+
 # Agent panel scope: "current" or "all". Toggling it in the sidebar saves this setting.
 # agent_panel_scope = "all"
 

@@ -367,24 +367,27 @@ fn pane_detail(
                 parts.push(title);
             }
             let display_agent = terminal.effective_display_agent();
-            if let Some(agent) = display_agent.as_deref().or_else(|| {
+            let agent = display_agent.as_deref().or_else(|| {
                 terminal
                     .agent_name
                     .as_deref()
                     .or_else(|| terminal.effective_agent_label())
-            }) {
-                parts.push(agent.to_string());
-                let seen = tab
-                    .panes
-                    .get(&pane_id)
-                    .map(|pane| pane.seen)
-                    .unwrap_or(true);
-                let state = row_state(app, ws_idx, tab_idx, pane_id);
-                let status = presentation
-                    .state_labels
-                    .get(display_state(state, seen))
-                    .cloned()
-                    .unwrap_or_else(|| display_state(state, seen).to_string());
+            });
+            let seen = tab
+                .panes
+                .get(&pane_id)
+                .map(|pane| pane.seen)
+                .unwrap_or(true);
+            let state = row_state(app, ws_idx, tab_idx, pane_id);
+            let status = presentation
+                .state_labels
+                .get(display_state(state, seen))
+                .cloned()
+                .unwrap_or_else(|| display_state(state, seen).to_string());
+            if let Some(agent_name) = agent {
+                if app.show_agent_name_on_session_navigator() {
+                    parts.push(agent_name.to_string());
+                }
                 parts.push(status);
             } else {
                 parts.push("shell".to_string());

@@ -1146,8 +1146,10 @@ fn render_agent_detail(
             Span::styled(label, status_style),
         ];
         if let Some(agent_label) = &detail.agent_label {
-            status_spans.push(Span::styled(" · ", agent_style));
-            status_spans.push(Span::styled(agent_label, agent_style));
+            if app.show_agent_name_on_agent_panel() {
+                status_spans.push(Span::styled(" · ", agent_style));
+                status_spans.push(Span::styled(agent_label, agent_style));
+            }
         }
         if let Some(custom_status) = &detail.custom_status {
             status_spans.push(Span::styled(" · ", agent_style));

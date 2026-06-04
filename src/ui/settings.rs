@@ -124,15 +124,7 @@ pub(super) fn render_settings_overlay(app: &AppState, frame: &mut Frame, area: R
             );
         }
         SettingsSection::PaneLabels => {
-            render_settings_toggle(
-                frame,
-                content_area,
-                p,
-                "agent border labels",
-                "show detected agent names in split pane borders",
-                app.agent_border_labels_enabled(),
-                app.settings.list.selected,
-            );
+            render_settings_pane_labels(app, frame, content_area);
         }
         SettingsSection::Experiments => {
             render_settings_experiments(app, frame, content_area);
@@ -411,6 +403,49 @@ fn render_settings_experiments(app: &AppState, frame: &mut Frame, area: Rect) {
         let row = Rect::new(list_area.x, list_area.y + idx as u16, list_area.width, 1);
         frame.render_widget(
             Paragraph::new(format!(" {} {marker}", setting.label())).style(style),
+            row,
+        );
+    }
+}
+
+fn render_settings_pane_labels(app: &AppState, frame: &mut Frame, area: Rect) {
+    let p = &app.palette;
+    let [desc_area, _, list_area] = Layout::vertical([
+        Constraint::Length(2),
+        Constraint::Length(1),
+        Constraint::Min(1),
+    ])
+    .areas::<3>(area);
+
+    super::widgets::render_modal_description(
+        frame,
+        desc_area,
+        "control where agent labels are shown",
+        Style::default().fg(p.overlay1),
+    );
+
+    let items: [(&str, bool); 3] = [
+        ("agent border labels", app.agent_border_labels_enabled()),
+        ("agent panel name", app.show_agent_name_on_agent_panel()),
+        (
+            "navigator agent name",
+            app.show_agent_name_on_session_navigator(),
+        ),
+    ];
+
+    for (idx, (label, enabled)) in items.iter().enumerate() {
+        let marker = if *enabled { "[✓]" } else { "[ ]" };
+        let style = if app.settings.list.selected == idx {
+            Style::default()
+                .bg(p.surface0)
+                .fg(p.text)
+                .add_modifier(Modifier::BOLD)
+        } else {
+            Style::default().fg(p.subtext0)
+        };
+        let row = Rect::new(list_area.x, list_area.y + idx as u16, list_area.width, 1);
+        frame.render_widget(
+            Paragraph::new(format!(" {} {marker}", label)).style(style),
             row,
         );
     }

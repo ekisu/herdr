@@ -336,6 +336,7 @@ impl AppState {
             };
             let terminal = self.terminals.get(&pane.attached_terminal_id);
             let pane_number = ws.public_pane_number(pane_id).unwrap_or(0);
+            let hide_agent_name = !self.show_agent_name_on_session_navigator();
             let label = terminal
                 .and_then(|terminal| terminal.effective_title())
                 .or_else(|| {
@@ -343,11 +344,21 @@ impl AppState {
                         .and_then(|terminal| terminal.manual_label.as_deref().map(str::to_string))
                 })
                 .or_else(|| {
-                    terminal.and_then(|terminal| terminal.agent_name.as_deref().map(str::to_string))
+                    if hide_agent_name {
+                        None
+                    } else {
+                        terminal
+                            .and_then(|terminal| terminal.agent_name.as_deref().map(str::to_string))
+                    }
                 })
                 .or_else(|| {
-                    terminal
-                        .and_then(|terminal| terminal.effective_agent_label().map(str::to_string))
+                    if hide_agent_name {
+                        None
+                    } else {
+                        terminal.and_then(|terminal| {
+                            terminal.effective_agent_label().map(str::to_string)
+                        })
+                    }
                 })
                 .or_else(|| {
                     launch_label(terminal.and_then(|terminal| terminal.launch_argv.as_ref()))
@@ -370,7 +381,13 @@ impl AppState {
                 .or(status_label)
                 .or_else(|| agent_label.map(|_| state_label_text(state, pane.seen).to_string()));
             let meta = match (agent_label, status.as_deref()) {
-                (Some(agent_label), Some(status)) => format!("{agent_label} · {status}"),
+                (Some(agent_label), Some(status)) => {
+                    if hide_agent_name {
+                        status.to_string()
+                    } else {
+                        format!("{agent_label} · {status}")
+                    }
+                }
                 (Some(agent_label), None) => agent_label.to_string(),
                 (None, _) => "shell".to_string(),
             };
